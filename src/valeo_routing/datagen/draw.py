@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import random
-from typing import Dict, List, Sequence, TypeVar
+from typing import Dict, Sequence, TypeVar
 
 T = TypeVar("T")
 
@@ -15,17 +15,6 @@ def pick(rng: random.Random, weights: Dict[str, float]) -> str:
 
 def pick_weighted(rng: random.Random, items: Sequence[T], weights: Sequence[float]) -> T:
     return rng.choices(list(items), weights=list(weights))[0]
-
-
-def pick_many_without_replacement(rng: random.Random, weights: Dict[str, float], k: int) -> List[str]:
-    """Draw `k` distinct keys, each draw proportional to the remaining weights."""
-    remaining = dict(weights)
-    chosen = []
-    for _ in range(k):
-        key = pick(rng, remaining)
-        chosen.append(key)
-        del remaining[key]
-    return chosen
 
 
 def count_for_day(rng: random.Random, mean: float, sd_factor: float) -> int:
