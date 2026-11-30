@@ -19,15 +19,6 @@ export function OutcomeChip({ outcome }: { outcome: Outcome }) {
   );
 }
 
-export function LegendSwatch({ color, children }: { color: string; children: ReactNode }) {
-  return (
-    <span>
-      <i style={{ background: color }} />
-      {children}
-    </span>
-  );
-}
-
 export function Tooltip({ x, y, children }: { x: number; y: number; children: ReactNode }) {
   return (
     <div className="tooltip" role="tooltip" style={{ left: x, top: y }}>
