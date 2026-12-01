@@ -1,10 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import maplibregl from "maplibre-gl";
+import { Map as MapLibreMap, Marker, NavigationControl, setWorkerUrl } from "maplibre-gl";
+import type { GeoJSONSource } from "maplibre-gl";
+import type { FeatureCollection } from "geojson";
 import "maplibre-gl/dist/maplibre-gl.css";
+import mapWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { useFetch } from "./api";
 import type { Hub, HubsData, Kpis, Meta } from "./api";
 import { Tooltip, token, useDark, useWidth } from "./components";
 import { oneDecimal, pct } from "./format";
+
+setWorkerUrl(mapWorkerUrl);
 
 interface Props {
   qs: string; // the scenario query string, without the date
@@ -63,14 +68,14 @@ export function Hubs({ qs, date, meta, applied, apply }: Props) {
 
 function HubMap({ data, hubs, meta }: { data: HubsData; hubs: Hub[]; meta: Meta }) {
   const box = useRef<HTMLDivElement>(null);
-  const map = useRef<maplibregl.Map | null>(null);
-  const markers = useRef<maplibregl.Marker[]>([]);
+  const map = useRef<MapLibreMap | null>(null);
+  const markers = useRef<Marker[]>([]);
   const [ready, setReady] = useState(false);
   const dark = useDark();
 
   useEffect(() => {
     if (!box.current) return;
-    const m = new maplibregl.Map({
+    const m = new MapLibreMap({
       container: box.current,
       style: {
         version: 8,
@@ -84,7 +89,7 @@ function HubMap({ data, hubs, meta }: { data: HubsData; hubs: Hub[]; meta: Meta 
       attributionControl: { compact: true },
       cooperativeGestures: true,
     });
-    m.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    m.addControl(new NavigationControl({ showCompass: false }), "top-right");
     m.on("load", () => {
       m.addSource("orders", { type: "geojson", data: points(data.orders) });
       m.addLayer({ id: "orders", type: "circle", source: "orders",
@@ -101,7 +106,7 @@ function HubMap({ data, hubs, meta }: { data: HubsData; hubs: Hub[]; meta: Meta 
 
   // Orders change only with the data; hubs with the preview; the tiles and dots follow the theme.
   useEffect(() => {
-    const src = map.current?.getSource("orders") as maplibregl.GeoJSONSource | undefined;
+    const src = map.current?.getSource("orders") as GeoJSONSource | undefined;
     if (ready && src) src.setData(points(data.orders));
   }, [ready, data.orders]);
 
@@ -128,10 +133,10 @@ function HubMap({ data, hubs, meta }: { data: HubsData; hubs: Hub[]; meta: Meta 
       return el;
     };
     markers.current = [
-      new maplibregl.Marker({ element: pin("office", "Office", data.office.name), anchor: "left", offset: [-7, 0] })
+      new Marker({ element: pin("office", "Office", data.office.name), anchor: "left", offset: [-7, 0] })
         .setLngLat([data.office.lon, data.office.lat]).addTo(m),
       ...hubs.map((h) =>
-        new maplibregl.Marker({ element: pin("hub", `${h.id} ${h.name}`, `${h.id}: ${h.name}, ${h.emirate}`), anchor: "left", offset: [-7, 0] })
+        new Marker({ element: pin("hub", `${h.id} ${h.name}`, `${h.id}: ${h.name}, ${h.emirate}`), anchor: "left", offset: [-7, 0] })
           .setLngLat([h.lon, h.lat]).addTo(m),
       ),
     ];
@@ -156,7 +161,7 @@ function bounds(orders: [number, number][]): [[number, number], [number, number]
   return [[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]];
 }
 
-function points(orders: [number, number][]): GeoJSON.FeatureCollection {
+function points(orders: [number, number][]): FeatureCollection {
   return {
     type: "FeatureCollection",
     features: orders.map(([lat, lon]) => ({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: [lon, lat] } })),
