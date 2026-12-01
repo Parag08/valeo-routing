@@ -71,24 +71,36 @@ function HubMap({ data, hubs, meta }: { data: HubsData; hubs: Hub[]; meta: Meta 
   const map = useRef<MapLibreMap | null>(null);
   const markers = useRef<Marker[]>([]);
   const [ready, setReady] = useState(false);
+  const [mapUnavailable, setMapUnavailable] = useState(false);
   const dark = useDark();
 
   useEffect(() => {
     if (!box.current) return;
-    const m = new MapLibreMap({
-      container: box.current,
-      style: {
-        version: 8,
-        sources: {
-          tiles: { type: "raster", tiles: [meta.map.tile_url], tileSize: 256, attribution: meta.map.attribution, maxzoom: 19 },
+    let m: MapLibreMap;
+    try {
+      m = new MapLibreMap({
+        container: box.current,
+        style: {
+          version: 8,
+          sources: {
+            tiles: { type: "raster", tiles: [meta.map.tile_url], tileSize: 256, attribution: meta.map.attribution, maxzoom: 19 },
+          },
+          layers: [{ id: "tiles", type: "raster", source: "tiles" }],
         },
-        layers: [{ id: "tiles", type: "raster", source: "tiles" }],
-      },
-      bounds: bounds(data.orders),
-      fitBoundsOptions: { padding: 32 },
-      attributionControl: { compact: true },
-      cooperativeGestures: true,
-    });
+        bounds: bounds(data.orders),
+        fitBoundsOptions: { padding: 32 },
+        attributionControl: { compact: true },
+        cooperativeGestures: true,
+      });
+    } catch {
+      setMapUnavailable(true);
+      return;
+    }
+    // MapLibre can return before initializing its renderer.
+    if (!m.painter) {
+      setMapUnavailable(true);
+      return;
+    }
     m.addControl(new NavigationControl({ showCompass: false }), "top-right");
     m.on("load", () => {
       m.addSource("orders", { type: "geojson", data: points(data.orders) });
@@ -141,6 +153,8 @@ function HubMap({ data, hubs, meta }: { data: HubsData; hubs: Hub[]; meta: Meta 
       ),
     ];
   }, [hubs, data.office]);
+
+  if (mapUnavailable) return <p className="hint">The map needs WebGL 2. Hub details are listed alongside it.</p>;
 
   return (
     <div className="map-wrap">
