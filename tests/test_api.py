@@ -121,6 +121,7 @@ def test_root_serves_the_built_ui(settings, written, tmp_path):
 
 
 def test_api_settings_fail_fast(tmp_path, monkeypatch):
+    monkeypatch.delenv("PORT", raising=False)
     lines = (ROOT / ".env.example").read_text(encoding="utf-8").splitlines()
     for key in (l.split("=", 1)[0] for l in lines if "=" in l and not l.startswith("#")):
         monkeypatch.delenv(key, raising=False)
