@@ -6,7 +6,7 @@ drives (km per visit, from totals), with the Excel era alongside. Every plan goe
 from __future__ import annotations
 
 import argparse
-from typing import Dict, List
+from typing import Dict
 
 from valeo_routing.settings import load_engine_settings, load_settings
 

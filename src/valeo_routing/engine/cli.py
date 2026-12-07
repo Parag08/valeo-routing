@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-from datetime import date, datetime
+from datetime import datetime
 
 from valeo_routing.settings import load_engine_settings, load_settings
 
@@ -11,7 +11,7 @@ from .catalog import Catalog
 from .data import engine_labs, load_world, make_context, to_job
 from .pairs import build_pairs
 from .planner import plan_day
-from .render import clock, gantt, summary
+from .render import gantt, summary
 from .standby import OfficeStandby, StayStandby
 from .validator import Rules, validate
 

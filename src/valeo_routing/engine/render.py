@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections import Counter
 from typing import Dict, List
 
-from .model import DRIVE, LAB, OFFICE, STANDBY, VISIT, Block, DayPlan
+from .model import DRIVE, LAB, OFFICE, STANDBY, VISIT, DayPlan
 
 GLYPH = {VISIT: "V", LAB: "L", OFFICE: "o", DRIVE: ">", STANDBY: "s"}
 PRIORITY = [VISIT, LAB, OFFICE, DRIVE, STANDBY]
