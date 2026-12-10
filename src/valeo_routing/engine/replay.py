@@ -26,7 +26,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 from .catalog import Catalog
 from .commit import prefix_matches, with_idle_tail
 from .data import OrderRow, minutes_of_day, to_job
-from .model import DRIVE, LAB, OFFICE, STANDBY, VISIT, Block, DayPlan, Job, Pair, PairDay, Rejection
+from .model import DRIVE, LAB, OFFICE, VISIT, Block, DayPlan, Job, Pair, PairDay, Rejection
 from .planner import best_insertion, explain_rejection
 from .policy import AcceptancePolicy
 from .schedule import Context, build_schedule

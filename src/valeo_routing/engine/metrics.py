@@ -25,7 +25,7 @@ import math
 import random
 from dataclasses import dataclass, field
 from datetime import date
-from typing import Dict, List, Optional, Sequence
+from typing import List, Optional, Sequence
 
 from valeo_routing.settings import EngineSettings
 
