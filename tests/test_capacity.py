@@ -5,7 +5,6 @@ from datetime import date
 
 import pytest
 
-from valeo_routing.datagen.reference import load_reference
 from valeo_routing.engine import capacity as cap
 from valeo_routing.engine import roster as rosters
 from valeo_routing.engine.catalog import Catalog

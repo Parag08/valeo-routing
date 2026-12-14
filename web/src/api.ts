@@ -307,7 +307,7 @@ export function query(params: Record<string, string | number | undefined>): stri
   return q.toString();
 }
 
-export interface Fetched<T> {
+interface Fetched<T> {
   data: T | null;
   loading: boolean;
   error: string | null;
