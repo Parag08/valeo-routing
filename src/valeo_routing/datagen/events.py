@@ -7,7 +7,7 @@ from datetime import date, datetime, time, timedelta
 from typing import Dict, List, Optional
 
 from .reference import Reference
-from .staff import Availability, Staff
+from .staff import Availability
 
 
 @dataclass
@@ -27,7 +27,7 @@ def _clock(rng: random.Random, day: date, hour_range) -> datetime:
 
 
 def make_events(
-    rng: random.Random, ref: Reference, staff: List[Staff], availability: List[Availability],
+    rng: random.Random, ref: Reference, availability: List[Availability],
     start: date, days: int,
 ) -> List[Event]:
     """Sick calls mirror the availability table; breakdowns and late starts are drawn per day."""

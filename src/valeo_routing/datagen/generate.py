@@ -32,7 +32,7 @@ def generate(settings: Settings) -> Dataset:
     staff = make_staff(rng, ref, settings.staff_nurses, settings.staff_drivers)
     availability = make_availability(rng, ref, staff, settings.data_start_date, settings.data_days)
     orders = make_orders(rng, ref, settings.data_start_date, settings.data_days, settings.orders_per_day)
-    events = make_events(rng, ref, staff, availability, settings.data_start_date, settings.data_days)
+    events = make_events(rng, ref, availability, settings.data_start_date, settings.data_days)
     return Dataset(staff, availability, orders, events, ref)
 
 
