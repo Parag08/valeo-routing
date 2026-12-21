@@ -105,7 +105,6 @@ button { cursor: pointer; }
 .step { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; width: 32px; height: 32px; color: var(--text-2); }
 .step:hover:not(:disabled) { background: var(--hover); }
 .step:disabled { opacity: 0.4; cursor: default; }
-.spacer { flex: 1; }
 
 /* Stat tiles */
 .kpis { display: grid; grid-template-columns: 1.4fr repeat(5, 1fr); gap: 12px; margin-bottom: 20px; transition: opacity 0.15s; }
